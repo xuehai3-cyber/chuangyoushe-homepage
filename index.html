@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创游社</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #000;
+    --text: #2d2f2f;
+    --text-secondary: #626565;
+    --page: #f7f3e9;
+    --white: #fff;
+    --blue: #0050d4;
+    --yellow: #fed01b;
+    --pink: #ff5fcf;
+    --cyan: #00f6ff;
+    --lime: #d6ff1f;
+    --shadow-sm: 4px 4px 0 0 #000;
+    --shadow-md: 6px 6px 0 0 #000;
+    --shadow-lg: 8px 8px 0 0 #000;
+    --border: 2.5px solid #000;
+  }
+
+  body {
+    font-family: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: var(--page);
+    background-image:
+      radial-gradient(circle, rgba(0,0,0,.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  /* ---- 顶部导航 ---- */
+  .top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px clamp(16px, 2.6vw, 34px);
+    background: var(--page);
+    border-bottom: 2px solid #000;
+    z-index: 10;
+  }
+  .logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .login-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid #000;
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: box-shadow .15s;
+  }
+  .login-btn:hover { box-shadow: var(--shadow-sm); }
+
+  /* ---- 主容器 ---- */
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    max-width: 720px;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  /* ---- 主入口卡片（AI工具指南） ---- */
+  .card-main {
+    width: 100%;
+    max-width: 440px;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 40px 32px;
+    text-align: center;
+    transition: translate .12s, box-shadow .12s;
+    position: relative;
+  }
+  .card-main:hover {
+    translate: -2px -2px;
+    box-shadow: 10px 10px 0 0 #000;
+  }
+  .card-main .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1.5px solid var(--blue);
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  .card-main .title {
+    display: block;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .card-main .subtitle {
+    display: block;
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  /* ---- 副入口行 ---- */
+  .card-row {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: 600px;
+  }
+  .card-sub {
+    flex: 1;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 30px 16px;
+    text-align: center;
+    transition: translate .12s, box-shadow .12s;
+    position: relative;
+  }
+  .card-sub:hover {
+    translate: -2px -2px;
+    box-shadow: 8px 8px 0 0 #000;
+  }
+
+  /* 每个卡片的顶部色条 */
+  .card-sub::before {
+    content: "";
+    display: block;
+    height: 5px;
+    position: absolute;
+    top: 0; left: -2.5px; right: -2.5px;
+  }
+  .card-sub.route::before  { background: var(--yellow); }
+  .card-sub.assets::before { background: var(--blue); }
+  .card-sub.cases::before  { background: #b51621; }
+
+  .card-sub .icon {
+    display: block;
+    font-size: 28px;
+    margin: 6px 0 10px;
+    line-height: 1;
+  }
+  .card-sub .title {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .card-sub .hint {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* ---- 品牌装饰线 ---- */
+  .decoration {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .decoration span {
+    width: 32px;
+    height: 4px;
+    display: block;
+  }
+  .decoration span:nth-child(1) { background: var(--yellow); }
+  .decoration span:nth-child(2) { background: var(--blue); }
+  .decoration span:nth-child(3) { background: #b51621; }
+
+  /* ---- 底部 ---- */
+  .footer {
+    position: fixed;
+    bottom: 24px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+  }
+
+  /* ---- 移动端 ---- */
+  @media (max-width: 560px) {
+    .card-row {
+      flex-direction: column;
+      gap: 18px;
+      max-width: 320px;
+    }
+    .container { gap: 22px; }
+    .card-main { padding: 30px 24px; }
+    .card-main .title { font-size: 24px; }
+    .card-sub { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 顶部条 -->
+  <div class="top-bar">
+    <a href="#" class="logo">创游社</a>
+    <button class="login-btn">LOG IN</button>
+  </div>
+
+  <div class="container">
+
+    <!-- 主入口 -->
+    <a href="#" class="card-main">
+      <span class="tag">Workbench</span>
+      <span class="title">AI 工具指南</span>
+      <span class="subtitle">102 个已验证工具 · 10 个制作环节</span>
+    </a>
+
+    <!-- 三个副入口 -->
+    <div class="card-row">
+      <a href="#" class="card-sub route">
+        <span class="icon">&#8599;</span>
+        <span class="title">AI 制作路线</span>
+        <span class="hint">按游戏类型选工具链</span>
+      </a>
+      <a href="#" class="card-sub assets">
+        <span class="icon">&#9632;</span>
+        <span class="title">素材库</span>
+        <span class="hint">可商用游戏素材</span>
+      </a>
+      <a href="#" class="card-sub cases">
+        <span class="icon">&#9670;</span>
+        <span class="title">游戏案例</span>
+        <span class="hint">AI 做游戏的真实案例</span>
+      </a>
+    </div>
+
+    <!-- 装饰色条 -->
+    <div class="decoration">
+      <span></span><span></span><span></span>
+    </div>
+
+  </div>
+
+  <div class="footer">DIGITAL BLUEPRINT &copy; 2026</div>
+
+</body>
+</html>
